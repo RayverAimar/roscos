@@ -1,0 +1,73 @@
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{min-height:100dvh;background:var(--f);color:var(--t);font:400 1.2rem/1.4 var(--tx)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:3rem;padding:.6rem 1.3rem}
+fieldset{border:0;padding:0;min-width:0}
+legend{padding:0}
+u{text-decoration:none}
+ul{list-style:none;padding:0}
+input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+label{position:relative;cursor:pointer}
+.pronto{cursor:default}
+img{display:block}
+:focus-visible,label:has(input[type=radio]:focus-visible){outline:3px solid var(--foco,#fff);outline-offset:3px}
+.casilla{display:flex;gap:.6rem;align-items:center;padding:.3rem 0}
+.casilla input{width:1.4rem;height:1.4rem;flex:none;accent-color:var(--ac)}
+.juego{height:100dvh;min-height:38rem;position:relative;overflow:hidden}
+.juego:not([data-fase=respuesta]) .r,.juego[data-fase=respuesta] .q{display:none!important}
+.botones{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.botones .preg{flex:1 0 100%;margin:0;font:inherit;font-weight:700;font-size:clamp(1.05rem,1.5vw,1.5rem);line-height:1.2;text-align:center;animation:sube .35s var(--suave) backwards}
+.txt{text-decoration:underline;text-underline-offset:.25em}
+.final{max-width:70rem;margin:auto;padding:3rem 1.25rem;display:grid;gap:1.8rem}
+.final h1{font:400 clamp(2.2rem,6.5vw,5rem)/1.1 var(--ti)}
+.final ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:.6rem 1.2rem}
+.final li{display:flex;gap:.7rem;align-items:center}
+.final b{flex:none;width:2.3rem;height:2.3rem;display:grid;place-items:center;border-radius:var(--rb,50%)}
+.final .ok{background:var(--ok);color:var(--tok,#fff)}
+.final .mal{background:var(--ma);color:#fff}
+
+/* Selector de temática, igual en los tres menús */
+.c-temas [data-temas]{display:flex;gap:.7rem}
+.c-temas label{flex:0 1 11rem;min-width:0;text-align:center}
+.c-temas img{width:100%;aspect-ratio:1.6;object-fit:cover;border:.25rem solid #0000;border-radius:var(--rt,.7rem);outline:2px solid #8f9bb3;outline-offset:-2px}
+.c-temas :checked+img{border-color:var(--ac);outline:0}
+.c-temas span{display:block;margin-top:.3rem;font-size:1.05rem;line-height:1.2}
+.c-temas :checked~span{text-decoration:underline;text-decoration-thickness:.16em;text-underline-offset:.25em}
+.elegir{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:1.5rem clamp(2rem,6vw,6rem)}
+@media (max-width:56rem),(orientation:portrait){.elegir{flex-direction:column;align-items:center;gap:1rem;width:100%}.elegir .c-temas{width:100%}}
+
+/* Ajustes: la tuerca y su ventana, en los tres menús */
+.menu{position:relative}
+.menu .tuerca{position:absolute;top:1rem;right:1rem;z-index:3;width:3rem;height:3rem;min-height:0;padding:.6rem;display:grid;place-items:center}
+.tuerca svg{width:100%;height:100%;transition:rotate .3s}.tuerca:hover svg{rotate:45deg}
+.menu .ajustes{margin:auto;width:min(40rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;padding:clamp(1.3rem,4vw,2.4rem);text-align:left}
+.ajustes:not([open]){display:none}.ajustes[open]{display:grid;gap:1.5rem}.ajustes::backdrop{background:#000a}
+.ajustes legend{padding-bottom:.6rem;font-size:1.2rem}.ajustes .c-temas label{flex:1 1 0}.menu .ajustes .uno{width:100%;margin:0}
+
+/* Movimiento: una sola curva para todo */
+:root{--suave:cubic-bezier(.2,.8,.2,1)}
+em{font-style:normal;display:inline-block}
+::view-transition{pointer-events:none}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.38s;animation-timing-function:var(--suave)}
+button{transition:scale .2s var(--suave),background-color .25s,color .25s,box-shadow .25s}button:hover{scale:1.03}button:active{scale:.96}
+label span,label img{transition:background-color .25s,color .25s,border-color .25s,box-shadow .25s,scale .25s var(--suave),margin .25s var(--suave)}
+[data-niveles] label:active span,[data-tiempos] label:active span{scale:.94}
+@keyframes sube{from{opacity:0;translate:0 .9rem}}
+@keyframes brota{from{opacity:0;scale:.55}}
+@keyframes late{from{opacity:.2;scale:1.18}}
+.menu:not(.quieto) .op{animation:brota .6s calc(var(--k)*35ms) var(--suave) backwards}
+.menu:not(.quieto)>h1,.menu:not(.quieto)>.caja{animation:sube .6s var(--suave) backwards}
+.menu:not(.quieto)>:is(.atril,.tapete,.ops,.uno){animation:sube .6s .15s var(--suave) backwards}
+.elegido em{animation:sube .35s var(--suave)}
+.nuevo [data-letras] b{animation:brota .5s calc(var(--k)*16ms) var(--suave) backwards}
+.juego p.q,.juego div.q:not(.reloj,.num),.juego h2.r{animation:sube .45s .06s var(--suave) backwards}
+.botones button{animation:sube .35s var(--suave) backwards}.botones button:nth-child(2){animation-delay:.05s}.botones button:nth-child(3){animation-delay:.1s}
+[data-centro] em,[data-ok] em,[data-mal] em,[data-estado] em{animation:late .32s var(--suave)}
+.final>*{animation:sube .5s var(--suave) backwards}.final>:nth-child(2){animation-delay:.08s}.final>:nth-child(n+3){animation-delay:.16s}
+.ajustes{opacity:0;translate:0 1.5rem;scale:.96;transition:opacity .3s,translate .3s var(--suave),scale .3s var(--suave),overlay .3s allow-discrete,display .3s allow-discrete}
+.ajustes[open]{opacity:1;translate:none;scale:1}
+.ajustes::backdrop{opacity:0;transition:opacity .3s,overlay .3s allow-discrete,display .3s allow-discrete}.ajustes[open]::backdrop{opacity:1}
+@starting-style{.ajustes[open]{opacity:0;translate:0 1.5rem;scale:.96}.ajustes[open]::backdrop{opacity:0}}
+.quieto .ajustes[open],.quieto .ajustes[open]::backdrop{transition-duration:0s}
+@media (prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}

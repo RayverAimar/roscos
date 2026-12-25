@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Roscos</title>
+<link rel="stylesheet" href="base.css?v=11">
+<link rel="stylesheet" href="temas/tv.css?v=11" data-tema="tv">
+<link rel="stylesheet" href="temas/mesa.css?v=11" data-tema="mesa" media="not all">
+<link rel="stylesheet" href="temas/retro.css?v=11" data-tema="retro" media="not all">
+</head>
+<body>
+<main id="app"></main>
+<script>
+  const ROSCOS = [], registrarRosco = (r) => ROSCOS.push(r);
+  const TEMAS = {}, tema = (id, t) => { TEMAS[id] = t; };
+</script>
+<!-- Un rosco nuevo es una carpeta en roscos/ y su línea aquí -->
+<script src="roscos/harry-potter/rosco.js?v=11"></script>
+<script src="roscos/historia-peru/rosco.js?v=11"></script>
+<script src="roscos/historia-universal/rosco.js?v=11"></script>
+<script src="roscos/geografia-peru/rosco.js?v=11"></script>
+<script src="roscos/cultura-general/rosco.js?v=11"></script>
+<script src="roscos/paises/rosco.js?v=11"></script>
+<script src="roscos/ciencia-primaria/rosco.js?v=11"></script>
+<script src="roscos/cuerpo-humano/rosco.js?v=11"></script>
+<script src="roscos/religion/rosco.js?v=11"></script>
+<script src="roscos/profesiones/rosco.js?v=11"></script>
+<script src="roscos/ingles/rosco.js?v=11"></script>
+<script src="roscos/marvel/rosco.js?v=11"></script>
+<script src="temas.js?v=11"></script>
+<script src="app.js?v=11"></script>
+</body>
+</html>
